@@ -3,6 +3,18 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/media.php';
 
+function app_session_cookie_samesite(): string
+{
+    $configured = strtolower(trim((string) getenv('NM_SESSION_SAMESITE')));
+    if (in_array($configured, ['lax', 'strict', 'none'], true)) {
+        if ($configured === 'none' && !app_request_is_https()) {
+            throw new RuntimeException('Cross-site authentication requires HTTPS.');
+        }
+        return ucfirst($configured);
+    }
+    return 'Strict';
+}
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $secureCookie = app_request_is_https();
     ini_set('session.use_strict_mode', '1');
@@ -12,7 +24,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
         'path' => '/',
         'secure' => $secureCookie,
         'httponly' => true,
-        'samesite' => 'Strict',
+        'samesite' => app_session_cookie_samesite(),
     ]);
     session_start();
 }
@@ -23,6 +35,13 @@ function app_request_is_https(): bool
         return true;
     }
 
+    if (getenv('NM_TRUST_PROXY_HEADERS') === '1') {
+        $forwardedProto = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
+        if ($forwardedProto === 'https') {
+            return true;
+        }
+    }
+
     $remoteAddress = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
     if (!in_array($remoteAddress, ['127.0.0.1', '::1'], true)) {
         return false;
@@ -30,6 +49,23 @@ function app_request_is_https(): bool
 
     $visitor = json_decode((string) ($_SERVER['HTTP_CF_VISITOR'] ?? ''), true);
     return is_array($visitor) && strtolower((string) ($visitor['scheme'] ?? '')) === 'https';
+}
+
+function app_apply_api_cors(): void
+{
+    $allowedOrigin = trim((string) getenv('NM_FRONTEND_ORIGIN'));
+    if ($allowedOrigin === '' || !filter_var($allowedOrigin, FILTER_VALIDATE_URL)) {
+        return;
+    }
+
+    $origin = trim((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
+    if ($origin !== '' && hash_equals(rtrim($allowedOrigin, '/'), rtrim($origin, '/'))) {
+        header('Access-Control-Allow-Origin: ' . $origin);
+        header('Access-Control-Allow-Credentials: true');
+        header('Access-Control-Allow-Headers: Content-Type, X-CSRF-Token');
+        header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+        header('Vary: Origin');
+    }
 }
 
 function app_db(): PDO
@@ -196,6 +232,14 @@ function app_logout_user(): void
 
 function app_client_ip(): string
 {
+    if (getenv('NM_TRUST_PROXY_HEADERS') === '1') {
+        $forwarded = trim((string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''));
+        $firstAddress = trim(explode(',', $forwarded)[0] ?? '');
+        if (filter_var($firstAddress, FILTER_VALIDATE_IP)) {
+            return $firstAddress;
+        }
+    }
+
     $remoteAddress = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
     if (in_array($remoteAddress, ['127.0.0.1', '::1'], true) && app_request_is_https()) {
         $cloudflareAddress = (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '');

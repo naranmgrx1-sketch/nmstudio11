@@ -25,7 +25,7 @@ app_page_start('NM Studio Owner Settings', 'dashboard', 'Private catalog control
 <section class="page-section">
   <div class="page-grid">
     <?php foreach (['songs' => 'Published songs', 'albums' => 'Album groupings', 'artists' => 'Artists', 'plays' => 'Recorded plays'] as $key => $label): ?>
-      <article class="page-card"><span class="eyebrow"><?= app_h($label) ?></span><div class="page-kpi"><?= app_h($counts[$key]) ?></div></article>
+      <article class="page-card"><span class="eyebrow"><?= app_h($label) ?></span><div class="page-kpi"<?= $key === 'songs' ? ' id="dashboardSongCount"' : '' ?>><?= app_h($counts[$key]) ?></div></article>
     <?php endforeach; ?>
   </div>
 </section>
@@ -49,7 +49,7 @@ app_page_start('NM Studio Owner Settings', 'dashboard', 'Private catalog control
           <td><?= app_h($track['artist']) ?><br><small><?= app_h($track['album'] ?: 'Single') ?></small></td>
           <td><?= app_h($track['media_type'] === 'video' ? 'Video + extracted audio' : 'Audio') ?></td>
           <td><?= app_h((int) $track['published'] === 1 ? 'Published' : 'Unpublished') ?></td>
-          <td><button class="button button-quiet media-delete" type="button" data-delete-media="<?= app_h($track['id']) ?>" data-media-title="<?= app_h($track['title']) ?>">Delete</button></td>
+          <td><button class="button button-quiet media-delete" type="button" data-delete-media="<?= app_h($track['id']) ?>" data-media-title="<?= app_h($track['title']) ?>" data-media-artist="<?= app_h($track['artist']) ?>">Delete</button></td>
         </tr>
       <?php endforeach; ?>
       <?php if (!$tracks): ?><tr data-empty-media><td colspan="5">No catalog media has been uploaded.</td></tr><?php endif; ?>
@@ -57,4 +57,16 @@ app_page_start('NM Studio Owner Settings', 'dashboard', 'Private catalog control
     </table>
   </div>
 </section>
+<div class="overlay delete-song-modal hidden" id="deleteSongModal" role="dialog" aria-modal="true" aria-labelledby="deleteSongTitle">
+  <section class="modal-card delete-song-card">
+    <span class="eyebrow">PERMANENT DELETE</span>
+    <h2 id="deleteSongTitle">Delete song?</h2>
+    <p class="delete-song-summary"><strong id="deleteSongName"></strong><span id="deleteSongArtist"></span></p>
+    <p class="delete-song-warning">This action cannot be undone. The song, associated media, playlists, favorites, and history will be permanently removed.</p>
+    <div class="modal-actions">
+      <button class="button button-quiet" id="cancelDeleteSong" type="button">Cancel</button>
+      <button class="button button-danger" id="confirmDeleteSong" type="button">Delete Permanently</button>
+    </div>
+  </section>
+</div>
 <?php app_page_end('js/admin-media.js'); ?>

@@ -282,6 +282,283 @@
   width: min(440px, 100%);
 }
 
+.page-auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.page-auth .auth-card {
+  width: min(440px, 100%);
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.page-auth .auth-options-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 340px);
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  width: min(738px, 100%);
+}
+
+.page-auth .auth-options-grid > .auth-card {
+  width: 100%;
+}
+
+.page-auth .compact-create-option {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 28px;
+  margin: 10px 0 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(192, 132, 252, .26);
+  border-radius: 8px;
+  background: rgba(139, 92, 246, .12);
+  color: #e9d5ff;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.page-auth .compact-create-option span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.page-auth .compact-create-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-bright);
+  background: rgba(139, 92, 246, .22);
+}
+
+.page-auth .create-account-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, rgba(168, 85, 247, .28), transparent 42%),
+    rgba(22, 12, 40, .78) !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.page-auth .create-account-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-bright) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 58px rgba(76, 29, 149, .42) !important;
+}
+
+.page-auth .create-account-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 13px;
+  border: 1px solid rgba(216, 180, 254, .35);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(192, 132, 252, .32), rgba(99, 102, 241, .18));
+  box-shadow: 0 10px 28px rgba(124, 58, 237, .28);
+}
+
+.page-auth .create-account-icon svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: #f5f0ff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-auth .create-account-card h2 {
+  margin: 8px 0 6px;
+  font: 700 22px var(--display);
+}
+
+.page-auth .create-account-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.page-auth .create-account-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.page-auth .create-account-card small {
+  margin-top: 12px;
+  color: #bca9d7;
+  font-size: 9px;
+}
+
+.page-app-shell .auth-options-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 340px);
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  width: min(738px, 100%);
+}
+
+.page-app-shell .auth-options-grid > .auth-card {
+  width: 100%;
+}
+
+.page-app-shell .compact-create-option {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 28px;
+  margin: 10px 0 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(192, 132, 252, .26);
+  border-radius: 8px;
+  background: rgba(139, 92, 246, .12);
+  color: #e9d5ff;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.page-app-shell .compact-create-option span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.page-app-shell .compact-create-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-bright);
+  background: rgba(139, 92, 246, .22);
+}
+
+.page-app-shell .create-account-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, rgba(168, 85, 247, .28), transparent 42%),
+    rgba(22, 12, 40, .78) !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.page-app-shell .create-account-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-bright) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 58px rgba(76, 29, 149, .42) !important;
+}
+
+.page-app-shell .create-account-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 13px;
+  border: 1px solid rgba(216, 180, 254, .35);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(192, 132, 252, .32), rgba(99, 102, 241, .18));
+  box-shadow: 0 10px 28px rgba(124, 58, 237, .28);
+}
+
+.page-app-shell .create-account-icon svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: #f5f0ff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-app-shell .create-account-card h2 {
+  margin: 8px 0 6px;
+  font: 700 22px var(--display);
+}
+
+.page-app-shell .create-account-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.page-app-shell .create-account-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.page-app-shell .create-account-card small {
+  margin-top: 12px;
+  color: #bca9d7;
+  font-size: 9px;
+}
+
+.page-app-shell .delete-song-modal {
+  z-index: 100;
+}
+
+.page-app-shell .delete-song-card {
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  border-color: rgba(244, 114, 182, .35);
+}
+
+.page-app-shell .delete-song-card h2 {
+  margin: 8px 0 16px;
+  font: 700 24px var(--display);
+}
+
+.page-app-shell .delete-song-summary {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: rgba(15, 8, 28, .72);
+}
+
+.page-app-shell .delete-song-summary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.page-app-shell .delete-song-warning {
+  color: #f3b6d5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.page-app-shell .button-danger {
+  border-color: rgba(251, 113, 133, .45);
+  background: linear-gradient(135deg, #be123c, #9f1239);
+  color: #fff;
+}
+
 @media (max-width: 800px) {
   .page-app-shell {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -297,6 +574,18 @@
 
   .page-app-shell .page-content {
     padding: 4px 14px 30px;
+  }
+
+  .page-auth {
+    padding: 16px;
+  }
+
+  .page-auth .auth-options-grid {
+    grid-template-columns: minmax(0, 380px);
+  }
+
+  .page-app-shell .auth-options-grid {
+    grid-template-columns: minmax(0, 380px);
   }
 }
 

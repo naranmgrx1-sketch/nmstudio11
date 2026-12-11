@@ -22,15 +22,40 @@ function app_media_file_path(string $path): ?string
     return is_file($file) ? $file : null;
 }
 
-function app_delete_media_file(?string $path): void
+function app_delete_media_file(?string $path): bool
 {
     if (!$path) {
-        return;
+        return true;
     }
     $file = app_media_file_path($path);
-    if ($file && !unlink($file)) {
-        error_log('NMStudio could not remove media file: ' . $path);
+    if (!$file) {
+        return true;
     }
+
+    if (!unlink($file)) {
+        error_log('NMStudio could not remove media file: ' . $path);
+        return false;
+    }
+    return true;
+}
+
+function app_delete_staged_media_file(string $file): bool
+{
+    $uploadsRoot = realpath(dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads');
+    $realFile = realpath($file);
+    if ($uploadsRoot === false || $realFile === false) {
+        return true;
+    }
+    $root = rtrim(str_replace('\\', '/', $uploadsRoot), '/');
+    $candidate = str_replace('\\', '/', $realFile);
+    if (!str_starts_with($candidate, $root . '/')) {
+        return false;
+    }
+    if (!unlink($realFile)) {
+        error_log('NMStudio could not remove staged media file: ' . $realFile);
+        return false;
+    }
+    return true;
 }
 
 function app_ffmpeg_path(): string

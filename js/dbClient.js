@@ -8,11 +8,12 @@
   }
 
   async function request(action, method, body) {
-    if (!isAvailable()) throw new Error('The local API is available only from localhost.');
+    if (!isAvailable()) throw new Error('The API is available only from HTTPS or localhost.');
     const controller = window.AbortController ? new AbortController() : null;
     const timeout = controller ? window.setTimeout(function () { controller.abort(); }, 5000) : null;
+    const endpoint = 'api.php?action=' + encodeURIComponent(action);
     try {
-      const response = await window.fetch('api.php?action=' + encodeURIComponent(action), {
+      const response = await window.fetch(endpoint, {
         method: method || 'GET',
         credentials: 'same-origin',
         headers: body ? Object.assign({ 'Content-Type': 'application/json' }, csrfToken ? { 'X-CSRF-Token': csrfToken } : {}) : {},
@@ -23,7 +24,7 @@
       try {
         result = await response.json();
       } catch (error) {
-        const invalidResponse = new Error('The API returned an invalid JSON response.');
+        const invalidResponse = new Error('The API returned an invalid JSON response from ' + endpoint + ' (HTTP ' + response.status + ').');
         invalidResponse.status = response.status;
         throw invalidResponse;
       }

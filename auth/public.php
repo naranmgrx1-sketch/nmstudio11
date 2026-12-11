@@ -110,32 +110,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <main class="page-auth">
-    <section class="auth-card">
-      <a class="brand auth-brand" href="../index.php"><span class="brand-mark">n<span>m</span></span><span>NM<span class="brand-light">Studio</span><small>YOUR LISTENING ROOM</small></span></a>
-      <span class="eyebrow">PUBLIC LISTENER ACCESS</span>
-      <h1>NM Studio<br><em><?= $mode === 'register' ? 'Create account' : 'Listener sign in' ?></em></h1>
-      <?php if ($error !== ''): ?><p class="page-notice" role="alert"><?= app_h($error) ?></p><?php endif; ?>
-      <?php if ($mode === 'register'): ?>
-        <form class="page-form-card" method="post" action="public.php">
-          <?= app_csrf_field() ?><input type="hidden" name="mode" value="register">
-          <label>Display name<input name="name" autocomplete="nickname" required minlength="2" maxlength="100"></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-          <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024"></label>
-          <button class="button button-primary" type="submit">Create listener account</button>
-        </form>
-        <a class="text-button" href="public.php">Already have an account? Sign in</a>
-      <?php else: ?>
-        <form class="page-form-card" method="post" action="public.php">
-          <?= app_csrf_field() ?><input type="hidden" name="mode" value="signin">
-          <label>Email or username<input name="identifier" type="text" autocomplete="username" required maxlength="150"></label>
-          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
-          <button class="button button-primary" type="submit">Enter your listening room</button>
-        </form>
-        <a class="text-button" href="public.php?mode=register">New listener? Create an account</a>
-      <?php endif; ?>
-      <a class="text-button" href="../index.php">Return to NM Studio</a>
-      <a class="text-button" href="login.php">Owner sign in</a>
-    </section>
+    <div class="auth-options-grid">
+      <section class="auth-card">
+        <a class="brand auth-brand" href="../index.php"><span class="brand-mark">n<span>m</span></span><span>NM<span class="brand-light">Studio</span><small>YOUR LISTENING ROOM</small></span></a>
+        <span class="eyebrow">PUBLIC LISTENER ACCESS</span>
+        <h1>NM Studio<br><em><?= $mode === 'register' ? 'Create account' : 'Listener sign in' ?></em></h1>
+        <?php if ($error !== ''): ?><p class="page-notice" role="alert"><?= app_h($error) ?></p><?php endif; ?>
+        <?php if ($mode === 'register'): ?>
+          <form class="page-form-card" method="post" action="public.php">
+            <?= app_csrf_field() ?><input type="hidden" name="mode" value="register">
+            <label>Display name<input name="name" autocomplete="nickname" required minlength="2" maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024"></label>
+            <button class="button button-primary" type="submit">Create listener account</button>
+          </form>
+          <a class="text-button" href="public.php">Already have an account? Sign in</a>
+        <?php else: ?>
+          <form class="page-form-card" method="post" action="public.php">
+            <?= app_csrf_field() ?><input type="hidden" name="mode" value="signin">
+            <label>Email or username<input name="identifier" type="text" autocomplete="username" required maxlength="150"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+            <button class="button button-primary" type="submit">Enter your listening room</button>
+          </form>
+        <?php endif; ?>
+        <a class="compact-create-option" href="public.php?mode=register" aria-label="Create a new NM Studio account"><span aria-hidden="true">+</span>Create</a>
+        <a class="text-button" href="../index.php">Return to NM Studio</a>
+        <a class="text-button" href="login.php">Owner sign in</a>
+      </section>
+
+      <section class="auth-card create-account-card">
+        <div class="create-account-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M15 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8" cy="7" r="4"></circle>
+            <path d="M19 8v6M22 11h-6"></path>
+          </svg>
+        </div>
+        <span class="eyebrow">NEW TO NM STUDIO</span>
+        <h2>Create New Account</h2>
+        <p>Join NM Studio and enjoy your music.</p>
+        <a class="button button-primary create-account-button" href="public.php?mode=register">Register Now <span>→</span></a>
+        <small>Listener access is created automatically.</small>
+      </section>
+    </div>
   </main>
 </body>
 </html>
